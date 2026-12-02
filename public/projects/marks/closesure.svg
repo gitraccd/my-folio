@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-  <!-- house -->
   <path
     d="M16 48 L50 16 L84 48 V86 H60 V64 H40 V86 H16 Z"
     stroke="#111"
     stroke-width="7"
     stroke-linejoin="round"
     stroke-linecap="round"
-  />
-  <!-- check -->
-  <path
-    d="M38 52 L46 60 L64 40"
-    stroke="#111"
-    stroke-width="7"
-    stroke-linecap="round"
-    stroke-linejoin="round"
   />
 </svg>
