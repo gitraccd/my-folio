@@ -88,6 +88,12 @@ function About() {
               recommendations someone had to act on.
             </p>
             <p className="about-bio">
+              This spring I&apos;m starting a co-op as a Technical Sales
+              Engineer at IBM, where I&apos;ll bridge technical product detail
+              with client conversations — helping teams understand what fits
+              and why.
+            </p>
+            <p className="about-bio">
               Outside of class and work I&apos;m a big Warriors and 49ers fan.
               I also love working out, trying different restaurants and cafes,
               and playing games.
