@@ -88,6 +88,7 @@ const projects = [
     outcome:
       'Evidence review dropped from about 10 hours to 2 per engagement (~80%), I finished on budget, and my supervisor gave positive feedback. When the first client paused evidence, I asked for more work and joined a second engagement; when both flooded in my last week I prioritized the work I owned, told the second team exactly what I could finish, and left signed-off comments so nothing was ambiguous.',
     tags: ['Technology risk', 'SDLC documentation', 'Internal tool'],
+    mark: '/projects/marks/tech-risk.png',
     status: 'done',
     featured: true,
     featuredLabel: 'Internship',
@@ -115,6 +116,7 @@ const projects = [
     outcome:
       'Fully working address → AI report flow in 36 hours, scoped tightly to one polished path instead of half-finished extras. Write-up on Devpost.',
     tags: ['Housing', 'Permit risk screening', 'Web app'],
+    mark: '/projects/marks/closesure.png',
     caseStudyLink: 'https://devpost.com/software/closesure',
     status: 'done',
     districtId: 'marina',
@@ -145,6 +147,7 @@ const projects = [
     outcome:
       'Shipped a styled, functional browser extension from idea to demo under prompt-a-thon constraints. Write-up on Devpost (listed as Worth It).',
     tags: ['Personal finance', 'Impulse control', 'Browser extension'],
+    mark: '/projects/marks/wealth-wait.png',
     caseStudyLink: 'https://devpost.com/software/worth-it-43hdk5',
     status: 'done',
     districtId: 'fidi',
