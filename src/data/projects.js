@@ -72,15 +72,15 @@ const projects = [
   },
   {
     id: 'ey-sdlc',
-    title: 'New System SDLC Documentation',
+    title: 'Technology Risk Case Study',
     type: 'work',
-    roleAndTimeframe: 'EY Technology Risk · Jun–Aug 2026',
+    roleAndTimeframe: 'EY · Jun–Aug 2026',
     oneLinerProblem:
-      'I owned SDLC documentation for a new client system — hundreds of evidence files against a fixed engagement budget — and was burning hours just finding what mattered.',
+      'On a Technology Risk engagement I owned SDLC documentation for a new client system — hundreds of evidence files against a fixed budget — and was burning hours just finding what mattered.',
     description:
-      'On a Technology Risk engagement at EY I owned the SDLC documentation for a new system end to end: scoping evidence, interviewing control owners, and turning findings into review-ready documentation. To clear a manual review bottleneck I built a Copilot Studio IT audit assistant that flagged relevant evidence, which I still verified myself.',
+      'At EY I owned the SDLC documentation for a new system end to end: scoping evidence, interviewing control owners, and turning findings into review-ready documentation. To clear a manual review bottleneck I built a Copilot Studio IT audit assistant that flagged relevant evidence, which I still verified myself.',
     popupBlurb:
-      'EY internship case study: owned SDLC docs for a new system and built a Copilot agent that cut evidence review from ~10 hours to ~2.',
+      'EY Technology Risk case study: owned SDLC docs for a new system and built a Copilot agent that cut evidence review from ~10 hours to ~2.',
     motivation:
       'I was new to this kind of work and spending hours hunting through evidence for the right artifacts. Hours were charged to the client against a set budget, so staying accurate and on schedule both mattered.',
     built:
