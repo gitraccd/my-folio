@@ -184,6 +184,16 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
               Live site →
             </a>
           )}
+          {safeUrl(project.caseStudyLink) && (
+            <a
+              className="project-detail-map"
+              href={safeUrl(project.caseStudyLink)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View repo →
+            </a>
+          )}
           {onViewOnMap && (
             <button
               type="button"

@@ -89,7 +89,7 @@ function buildPopupHtml(project) {
 
   const caseHref = safeUrl(project.caseStudyLink)
   const caseStudyLink = caseHref
-    ? `<a class="popup-link popup-link-secondary" href="${escapeHtml(caseHref)}" target="_blank" rel="noreferrer">Case study →</a>`
+    ? `<a class="popup-link popup-link-secondary" href="${escapeHtml(caseHref)}" target="_blank" rel="noreferrer">View repo →</a>`
     : ''
 
   const links =
@@ -132,7 +132,8 @@ function Map() {
     lng: SF_CENTER.lng,
   })
   const [searchQuery, setSearchQuery] = useState('')
-  const [showingList, setShowingList] = useState(false)
+  // List first so the site reads as a portfolio showcase; map stays one click away.
+  const [showingList, setShowingList] = useState(true)
   const [showIntro, setShowIntro] = useState(() =>
     projects.some((project) => project.status !== 'locked'),
   )
@@ -663,6 +664,7 @@ function Map() {
         return
       }
 
+      setShowingList(false)
       setPinPulse(true)
       window.setTimeout(() => setPinPulse(false), 2400)
       setShowIdleHint(true)
@@ -923,29 +925,39 @@ function Map() {
               Connor Ng
             </h1>
             <p className="map-intro-copy">
-              I&apos;m a junior Informatics student at UC Irvine. This map is
-              where I pin work I&apos;ve owned end to end — across San Francisco.
+              I&apos;m a junior Informatics student at UC Irvine. This is a
+              portfolio of work I&apos;ve owned end to end — pinned across San
+              Francisco.
             </p>
-            <ul className="map-intro-legend" aria-label="How to read the map">
+            <ul className="map-intro-legend" aria-label="How to read the showcase">
               <li>
                 <span className="map-intro-legend-mark map-intro-legend-mark--open" aria-hidden="true" />
                 <span>
-                  <strong>Live pins</strong> are projects you can open now
+                  <strong>Projects</strong> open from the list or as live map pins
                 </span>
               </li>
-              <li>
-                <span className="map-intro-legend-mark map-intro-legend-mark--sealed" aria-hidden="true">
-                  ?
-                </span>
-                <span>
-                  <strong>?</strong> pins are coming soon
-                </span>
-              </li>
+              {sealedCount > 0 && (
+                <li>
+                  <span className="map-intro-legend-mark map-intro-legend-mark--sealed" aria-hidden="true">
+                    ?
+                  </span>
+                  <span>
+                    <strong>?</strong> pins are coming soon
+                  </span>
+                </li>
+              )}
             </ul>
             <div className="map-intro-actions">
               <button
                 type="button"
                 className="map-intro-btn map-intro-btn--primary"
+                onClick={() => dismissIntro('list')}
+              >
+                View projects
+              </button>
+              <button
+                type="button"
+                className="map-intro-btn map-intro-btn--ghost"
                 onClick={() => dismissIntro('explore')}
               >
                 Explore map
@@ -995,7 +1007,7 @@ function Map() {
             <h2 className="mission-log-title">Selected work</h2>
             <p className="mission-log-intro">
               {hasProjects
-                ? 'Each entry is pinned on the map — read more or jump to it.'
+                ? `${listProjects.length} projects I owned end to end — read more, or open any pin on the map.`
                 : 'Projects will show up here once you add them to the map.'}
             </p>
           </header>
@@ -1096,6 +1108,18 @@ function Map() {
                             onKeyDown={(event) => event.stopPropagation()}
                           >
                             Live site →
+                          </a>
+                        )}
+                        {safeUrl(project.caseStudyLink) && (
+                          <a
+                            className="mission-card-read"
+                            href={safeUrl(project.caseStudyLink)}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(event) => event.stopPropagation()}
+                            onKeyDown={(event) => event.stopPropagation()}
+                          >
+                            View repo →
                           </a>
                         )}
                         {canReadMore && (
