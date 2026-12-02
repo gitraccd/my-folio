@@ -74,7 +74,7 @@ const projects = [
     id: 'closesure',
     title: 'CloseSure',
     type: 'school',
-    roleAndTimeframe: 'IrvineHacks 2026 · team of 4',
+    roleAndTimeframe: 'IrvineHacks · Mar 2026',
     oneLinerProblem:
       'First-time buyers pay $300–$600 per inspection before knowing a property’s risks — and can’t afford to inspect every listing they browse.',
     description:
@@ -104,7 +104,7 @@ const projects = [
     id: 'wealth-wait',
     title: 'Wealth-Wait',
     type: 'school',
-    roleAndTimeframe: 'Gemini Prompt-a-thon 2026 · team of 3',
+    roleAndTimeframe: 'Gemini Prompt-a-thon · May 2026',
     oneLinerProblem:
       'Impulse checkout clicks burn student budgets before anyone stops to ask what that money could become later.',
     description:
