@@ -74,24 +74,23 @@ function About() {
             <p className="about-bio">
               I&apos;m a junior Informatics student at UC Irvine, from San
               Francisco. I&apos;m interested in product management and tech
-              consulting. Figuring out what to build, why it matters, and how
-              to ship it feels natural to me. I care a lot about efficiency,
-              and about using AI and other technology to optimize how things
-              get done.
+              consulting. I like figuring out what to build, why it matters,
+              and how to ship it. I care a lot about efficiency, and about
+              using AI and other tools to make work move faster.
             </p>
             <p className="about-bio">
-              This past summer I worked in Technology Risk at EY, where I
-              assessed how well clients&apos; systems and controls actually
-              held up to their intended design. It was my first real exposure
-              to consulting work: scoping ambiguous problems, interviewing
-              people who owned the systems, and turning findings into
-              recommendations someone had to act on.
+              This past summer I worked in Technology Risk at EY. I looked at
+              how well clients&apos; systems and controls matched how they were
+              supposed to work. It was my first real look at consulting:
+              talking to the people who owned the systems, sorting through
+              messy problems, and turning what I found into recommendations
+              someone had to act on.
             </p>
             <p className="about-bio">
               This spring I&apos;m starting a co-op as a Technical Sales
-              Engineer at IBM, where I&apos;ll bridge technical product detail
-              with client conversations — helping teams understand what fits
-              and why.
+              Engineer at IBM. I&apos;ll work with clients on the technical
+              side of sales and help them see which products actually fit what
+              they need.
             </p>
             <p className="about-bio">
               Outside of class and work I&apos;m a big Warriors and 49ers fan.
