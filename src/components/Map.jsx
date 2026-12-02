@@ -32,6 +32,7 @@ import { buildMarkerHtml } from '../utils/markerHtml'
 import { publicUrl } from '../utils/publicUrl'
 import { escapeHtml, safeUrl } from '../utils/safeHtml'
 import { getProjectTypeColor } from '../constants/projectTypes'
+import { caseStudyLabel } from '../utils/caseStudyLabel'
 import ProjectDetailPanel from './ProjectDetailPanel'
 import './Map.css'
 
@@ -89,7 +90,7 @@ function buildPopupHtml(project) {
 
   const caseHref = safeUrl(project.caseStudyLink)
   const caseStudyLink = caseHref
-    ? `<a class="popup-link popup-link-secondary" href="${escapeHtml(caseHref)}" target="_blank" rel="noreferrer">View repo →</a>`
+    ? `<a class="popup-link popup-link-secondary" href="${escapeHtml(caseHref)}" target="_blank" rel="noreferrer">${escapeHtml(caseStudyLabel(caseHref))}</a>`
     : ''
 
   const links =
@@ -1119,7 +1120,7 @@ function Map() {
                             onClick={(event) => event.stopPropagation()}
                             onKeyDown={(event) => event.stopPropagation()}
                           >
-                            View repo →
+                            {caseStudyLabel(project.caseStudyLink)}
                           </a>
                         )}
                         {canReadMore && (

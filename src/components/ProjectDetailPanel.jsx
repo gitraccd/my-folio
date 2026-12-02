@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { publicUrl } from '../utils/publicUrl'
 import { safeUrl } from '../utils/safeHtml'
+import { caseStudyLabel } from '../utils/caseStudyLabel'
 import { getProjectDistrict } from '../utils/districtUtils'
 import './ProjectDetailPanel.css'
 
@@ -191,7 +192,7 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
               target="_blank"
               rel="noreferrer"
             >
-              View repo →
+              {caseStudyLabel(project.caseStudyLink)}
             </a>
           )}
           {onViewOnMap && (

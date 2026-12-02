@@ -74,46 +74,51 @@ const projects = [
     id: 'closesure',
     title: 'CloseSure',
     type: 'school',
-    roleAndTimeframe: 'Product lead · team of 3',
+    roleAndTimeframe: 'IrvineHacks 2026 · team of 4',
     oneLinerProblem:
-      'First-time homebuyers get stuck between scattered advice and opaque closing steps, with no clear path from interest to offer.',
+      'First-time buyers pay $300–$600 per inspection before knowing a property’s risks — and can’t afford to inspect every listing they browse.',
     description:
-      'CloseSure is a guided web product for first-time buyers. I led discovery through stakeholder interviews, turned findings into a documented feature set, and directed the team through validation and acceptance testing.',
+      'CloseSure is a free AI pre-screening tool that pulls real municipal permit data for an address and turns it into a plain-English report: good points, risk flags, and questions to ask — before you pay for an inspection.',
     popupBlurb:
-      'A guided homebuying product for first-time buyers — discovery through acceptance testing as product lead.',
+      'AI home pre-screen powered by real permit data — good points, risk flags, and questions to ask.',
     motivation:
-      'First-time homebuyers get stuck between scattered advice and opaque closing steps. We set out to make the path from interest to offer feel scoped and testable instead of overwhelming.',
+      'There’s a gap between browsing on Zillow and paying for a full inspection. First-time buyers often don’t know what to look for (lead paint in pre-1980s homes, unpermitted additions), and no free tool gave property-specific risk info at the browsing stage.',
     built:
-      'As product lead I ran requirements discovery through 10 stakeholder interviews, prioritized findings into a documented feature set that shaped the roadmap, and directed a 3-person team through requirements validation with 20-user acceptance tests on a React + Tailwind build.',
+      'At IrvineHacks 2026 our four-person team shipped an end-to-end flow: Next.js + Tailwind frontend, FastAPI permit lookup against public LA records, and Google Gemini structured into Good Points / Bad Points / Questions grounded in verified permit dates. Includes ADU/permit verification for unpermitted additions.',
     outcome:
-      'Acceptance testing confirmed the scoped flow: 100% task completion and 9/10 satisfaction. The work locked in how I run discovery → PRD → validation on a small team.',
-    tags: ['Housing', 'Homebuying guidance', 'Web app'],
+      'Fully working address → AI report flow in 36 hours, scoped tightly to one polished path instead of half-finished extras. Write-up on Devpost.',
+    tags: ['Housing', 'Permit risk screening', 'Web app'],
+    caseStudyLink: 'https://devpost.com/software/closesure',
     status: 'done',
     districtId: 'marina',
     lat: 37.8025,
     lng: -122.4365,
     gx: 90,
     gy: 30,
+    screenshot: '/projects/closesure/gallery.jpg',
+    screenshots: [
+      { src: '/projects/closesure/gallery.jpg', label: 'Report' },
+    ],
   },
   {
-    id: 'finance-dashboard',
-    title: 'Personal Finance Dashboard',
-    type: 'personal',
-    roleAndTimeframe: 'Personal product · Streamlit',
+    id: 'wealth-wait',
+    title: 'Wealth-Wait',
+    type: 'school',
+    roleAndTimeframe: 'Gemini Prompt-a-thon 2026 · team of 3',
     oneLinerProblem:
-      'I needed spending visibility that matched real transaction patterns — not generic budgets that ignored where money actually went.',
+      'Impulse checkout clicks burn student budgets before anyone stops to ask what that money could become later.',
     description:
-      'A four-module Streamlit dashboard built from user interviews: pipelines over months of transactions, trend analysis, and threshold alerts that made food spend cuttable in half.',
+      'Wealth-Wait is a Chrome extension that intercepts “Buy Now” / checkout clicks and shows the opportunity cost of the purchase against your monthly budget — how that spend could grow, or what essentials it equals.',
     popupBlurb:
-      'A Streamlit dashboard that turns transaction history into spend trends and alerts.',
+      'Chrome extension that turns impulse buys into opportunity-cost moments before checkout.',
     motivation:
-      'Generic budgets ignored the transaction patterns that actually drove overspend. I scoped the product around what 10+ interviews said people needed to see week to week.',
+      'As college students we kept falling for consumerism and overspending. We wanted a real-time pause at the exact moment of checkout — not another spreadsheet checked after the fact.',
     built:
-      'Shipped a 4-module Python / Streamlit / SQLite product with data pipelines processing 100+ transactions over 4 months, plus trend analysis and threshold alerts prioritized from discovery.',
+      'Built for the CTC × Google Gemini Prompt-a-thon 2026 as a three-person team. The extension hooks checkout actions, loads a monthly budget, and surfaces opportunity-cost visuals so the purchase decision includes tomorrow’s investment, not just today’s cart.',
     outcome:
-      'Trend views and alerts cut user food spending by 50%. Source lives on GitHub for iteration and reuse.',
-    tags: ['Personal finance', 'Spending insights', 'Web app'],
-    caseStudyLink: 'https://github.com/gitraccd/finance_dashboard',
+      'Shipped a styled, functional browser extension from idea to demo under prompt-a-thon constraints. Write-up on Devpost (listed as Worth It).',
+    tags: ['Personal finance', 'Impulse control', 'Browser extension'],
+    caseStudyLink: 'https://devpost.com/software/worth-it-43hdk5',
     status: 'done',
     districtId: 'fidi',
     lat: 37.7895,
