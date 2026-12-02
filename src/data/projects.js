@@ -71,6 +71,33 @@ const projects = [
     ],
   },
   {
+    id: 'ey-sdlc',
+    title: 'New System SDLC Documentation',
+    type: 'work',
+    roleAndTimeframe: 'EY Technology Risk · Jun–Aug 2026',
+    oneLinerProblem:
+      'I owned SDLC documentation for a new client system — hundreds of evidence files against a fixed engagement budget — and was burning hours just finding what mattered.',
+    description:
+      'On a Technology Risk engagement at EY I owned the SDLC documentation for a new system end to end: scoping evidence, interviewing control owners, and turning findings into review-ready documentation. To clear a manual review bottleneck I built a Copilot Studio IT audit assistant that flagged relevant evidence, which I still verified myself.',
+    popupBlurb:
+      'EY internship case study: owned SDLC docs for a new system and built a Copilot agent that cut evidence review from ~10 hours to ~2.',
+    motivation:
+      'I was new to this kind of work and spending hours hunting through evidence for the right artifacts. Hours were charged to the client against a set budget, so staying accurate and on schedule both mattered.',
+    built:
+      'Owned SDLC documentation for a new system on the engagement — evidence validation across controls and applications, plus 15+ walkthroughs with engineering, audit, and client teams. Diagnosed the manual review bottleneck and shipped an internal Microsoft Copilot Studio agent that searched evidence and flagged what was relevant; I still checked every flag myself. Separately ran a user access review: cleaned messy access lists, matched year-over-year with VLOOKUP/COUNTIF, and followed up on exceptions until the client cleared each one.',
+    outcome:
+      'Evidence review dropped from about 10 hours to 2 per engagement (~80%), I finished on budget, and my supervisor gave positive feedback. When the first client paused evidence, I asked for more work and joined a second engagement; when both flooded in my last week I prioritized the work I owned, told the second team exactly what I could finish, and left signed-off comments so nothing was ambiguous.',
+    tags: ['Technology risk', 'SDLC documentation', 'Internal tool'],
+    status: 'done',
+    featured: true,
+    featuredLabel: 'Internship',
+    districtId: 'western-addition',
+    lat: 37.782,
+    lng: -122.432,
+    gx: 95,
+    gy: 70,
+  },
+  {
     id: 'closesure',
     title: 'CloseSure',
     type: 'school',

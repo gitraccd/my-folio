@@ -24,6 +24,7 @@ export const FORMAT_TAGS = [
   'Mobile app',
   'Desktop app',
   'Browser extension',
+  'Internal tool',
   'API',
   'Prototype',
   'Research',
