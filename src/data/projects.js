@@ -151,6 +151,7 @@ const projects = [
     tags: ['Housing', 'Permit risk screening', 'Web app'],
     mark: '/projects/marks/closesure.png',
     caseStudyLink: 'https://devpost.com/software/closesure',
+    videoUrl: 'https://www.youtube.com/watch?v=hAZS-MU_Xfs',
     status: 'done',
     districtId: 'marina',
     lat: 37.8025,
@@ -191,7 +192,7 @@ const projects = [
     mark: '/projects/marks/wealth-wait.png',
     caseStudyLink: 'https://devpost.com/software/worth-it-43hdk5',
     evidenceNote:
-      'No separate download build is hosted here yet. Devpost has the project write-up and submission materials.',
+      'No demo video, screenshots, or download build yet. Only the Devpost write-up is linked for now.',
     status: 'done',
     districtId: 'fidi',
     lat: 37.7895,

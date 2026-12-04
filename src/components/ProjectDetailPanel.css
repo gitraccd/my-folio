@@ -332,6 +332,22 @@
   padding: 3px 7px;
 }
 
+.project-detail-video {
+  margin: 0 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--theme-panel-border);
+  background: #0a0a0a;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.project-detail-video-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .project-detail-evidence-links {
   list-style: none;
   margin: 0 0 0.75rem;

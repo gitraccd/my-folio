@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { publicUrl } from '../utils/publicUrl'
 import { safeUrl } from '../utils/safeHtml'
 import { caseStudyLabel } from '../utils/caseStudyLabel'
+import { youtubeEmbedUrl } from '../utils/youtube'
 import { getProjectDistrict } from '../utils/districtUtils'
 import './ProjectDetailPanel.css'
 
@@ -53,6 +54,7 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
   const liveHref = safeUrl(project.liveLink)
   const caseHref = safeUrl(project.caseStudyLink)
   const videoHref = safeUrl(project.videoUrl)
+  const embedSrc = videoHref ? youtubeEmbedUrl(videoHref) : null
   const hasEvidenceLinks = Boolean(liveHref || caseHref || videoHref)
 
   function prevSlide() {
@@ -229,17 +231,18 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
               </div>
             )}
 
-            {videoHref && (
-              <p className="project-detail-copy">
-                <a
-                  className="project-detail-inline-link"
-                  href={videoHref}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Watch demo video →
-                </a>
-              </p>
+            {embedSrc && (
+              <div className="project-detail-video">
+                <iframe
+                  className="project-detail-video-frame"
+                  src={embedSrc}
+                  title={`${project.title} demo video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
             )}
 
             {hasEvidenceLinks && (
@@ -261,7 +264,7 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
                 {videoHref && (
                   <li>
                     <a href={videoHref} target="_blank" rel="noreferrer">
-                      Demo video →
+                      Demo video on YouTube →
                     </a>
                   </li>
                 )}
