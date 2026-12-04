@@ -27,14 +27,24 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Resolve Vite base
+        id: base
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          if [ "$REPO" = "connor-ng.github.io" ]; then
+            echo "vite_base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "vite_base=/my-folio/" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Using VITE_BASE for $REPO"
+
       - name: Install
         run: npm ci
 
       - name: Build
         run: npm run build
         env:
-          # Project Pages site: https://gitraccd.github.io/my-folio/
-          VITE_BASE: /my-folio/
+          VITE_BASE: ${{ steps.base.outputs.vite_base }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

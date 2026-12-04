@@ -130,19 +130,19 @@ npm run preview
 
 ## Deploy (GitHub Pages)
 
-Live site: **https://gitraccd.github.io/my-folio/**
+Live site: **https://connor-ng.github.io/**
 
-Repo: [`gitraccd/my-folio`](https://github.com/gitraccd/my-folio)
+Primary repo: [`connor-ng/connor-ng.github.io`](https://github.com/connor-ng/connor-ng.github.io)
 
-Every push to `main` builds and publishes via `.github/workflows/deploy-pages.yml` with `VITE_BASE=/my-folio/`.
+Mirror / working copy: [`gitraccd/my-folio`](https://github.com/gitraccd/my-folio) (also at https://gitraccd.github.io/my-folio/)
+
+Every push to `main` builds and publishes via `.github/workflows/deploy-pages.yml`. The workflow picks `VITE_BASE=/` on the user site and `/my-folio/` on the project site.
 
 SPA routes (`/about`, `/contact`) work via `dist/404.html` (copied from `index.html` on build).
 
-Local / Cursor preview uses base `/`. Production Pages uses `/my-folio/`.
-
 ### Custom domain later
 
-Buy a domain (e.g. `connorng.io`), then in the repo: **Settings → Pages → Custom domain**. You can also point `connor-ng.github.io` at this project later if you want that URL again.
+Buy a domain (e.g. `connorng.io`), then in the repo: **Settings → Pages → Custom domain**.
 
 ### Other hosts (optional)
 
