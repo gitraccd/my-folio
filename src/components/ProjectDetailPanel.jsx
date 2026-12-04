@@ -6,7 +6,10 @@ import { getProjectDistrict } from '../utils/districtUtils'
 import './ProjectDetailPanel.css'
 
 /**
- * Slide-over for fuller project story. Popup stays a teaser; this holds depth.
+ * Job-submission case study layout:
+ * 1) Overview — pitch, role, hero, metrics
+ * 2) My role — evidence of what you personally did
+ * 3) Evidence — images, video, links
  */
 function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
   const gallery = project?.screenshots?.length
@@ -35,17 +38,29 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
 
   const district = getProjectDistrict(project)
   const tags = project.tags ?? []
-  const why = project.motivation || project.oneLinerProblem
-  const built = project.built || project.description
+  const metrics = project.metrics ?? []
+  const pitch =
+    project.elevatorPitch || project.oneLinerProblem || project.popupBlurb || ''
+  const roleLine = [project.role, project.roleAndTimeframe]
+    .filter(Boolean)
+    .join(' · ')
+  const roleEvidence = project.roleEvidence || project.built || project.description
+  const roleFocus = project.roleEvidenceFocus
   const outcome = project.outcome
-  const active = gallery[slide] ?? gallery[0]
+  const hero = gallery[0]
+  const evidenceShots = gallery
+  const active = evidenceShots[slide] ?? evidenceShots[0]
+  const liveHref = safeUrl(project.liveLink)
+  const caseHref = safeUrl(project.caseStudyLink)
+  const videoHref = safeUrl(project.videoUrl)
+  const hasEvidenceLinks = Boolean(liveHref || caseHref || videoHref)
 
   function prevSlide() {
-    setSlide((i) => (i - 1 + gallery.length) % gallery.length)
+    setSlide((i) => (i - 1 + evidenceShots.length) % evidenceShots.length)
   }
 
   function nextSlide() {
-    setSlide((i) => (i + 1) % gallery.length)
+    setSlide((i) => (i + 1) % evidenceShots.length)
   }
 
   return (
@@ -85,114 +100,205 @@ function ProjectDetailPanel({ project, onClose, onViewOnMap }) {
         </header>
 
         <div className="project-detail-body">
-          {active && (
-            <div className="project-slideshow" aria-roledescription="carousel">
-              <div className="project-slideshow-stage">
+          <section className="project-detail-block" aria-labelledby="overview-heading">
+            <h3 id="overview-heading" className="project-detail-block-title">
+              1. Overview
+            </h3>
+
+            {roleLine && (
+              <p className="project-detail-role">
+                <span className="project-detail-role-label">Role</span>
+                {roleLine}
+              </p>
+            )}
+
+            {pitch && <p className="project-detail-pitch">{pitch}</p>}
+
+            {hero && (
+              <div className="project-detail-hero">
                 <img
-                  key={active.src}
-                  className="project-slideshow-image"
-                  src={publicUrl(active.src)}
-                  alt={active.label ? `${project.title} — ${active.label}` : project.title}
+                  className="project-detail-hero-image"
+                  src={publicUrl(hero.src)}
+                  alt={hero.label ? `${project.title} — ${hero.label}` : project.title}
                 />
               </div>
+            )}
 
-              <div className="project-slideshow-bar">
-                <p className="project-slideshow-label">
-                  {active.label || 'Screenshot'}
-                  {gallery.length > 1 && (
-                    <span>
-                      {' '}
-                      · {slide + 1}/{gallery.length}
-                    </span>
-                  )}
+            {metrics.length > 0 && (
+              <ul className="project-detail-metrics">
+                {metrics.map((metric) => (
+                  <li key={`${metric.label}-${metric.value}`}>
+                    <span className="project-detail-metric-value">{metric.value}</span>
+                    <span className="project-detail-metric-label">{metric.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {tags.length > 0 && (
+              <ul className="project-detail-tags">
+                {tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {roleEvidence && (
+            <section className="project-detail-block" aria-labelledby="role-heading">
+              <h3 id="role-heading" className="project-detail-block-title">
+                2. My role
+              </h3>
+              {roleFocus && (
+                <p className="project-detail-focus">Stresses: {roleFocus}</p>
+              )}
+              <p className="project-detail-copy">{roleEvidence}</p>
+              {outcome && (
+                <p className="project-detail-copy project-detail-copy--outcome">
+                  {outcome}
                 </p>
+              )}
+            </section>
+          )}
 
-                {gallery.length > 1 && (
-                  <div className="project-slideshow-controls">
-                    <button
-                      type="button"
-                      className="project-slideshow-nav"
-                      onClick={prevSlide}
-                      aria-label="Previous screenshot"
-                    >
-                      ‹
-                    </button>
-                    <div className="project-slideshow-dots" role="tablist">
-                      {gallery.map((shot, index) => (
-                        <button
-                          key={shot.src}
-                          type="button"
-                          role="tab"
-                          aria-selected={index === slide}
-                          aria-label={shot.label || `Screenshot ${index + 1}`}
-                          className={`project-slideshow-dot${index === slide ? ' is-active' : ''}`}
-                          onClick={() => setSlide(index)}
-                        />
-                      ))}
+          <section className="project-detail-block" aria-labelledby="evidence-heading">
+            <h3 id="evidence-heading" className="project-detail-block-title">
+              3. Evidence
+            </h3>
+
+            {active && (
+              <div className="project-slideshow" aria-roledescription="carousel">
+                <div className="project-slideshow-stage">
+                  <img
+                    key={active.src}
+                    className="project-slideshow-image"
+                    src={publicUrl(active.src)}
+                    alt={
+                      active.label
+                        ? `${project.title} — ${active.label}`
+                        : project.title
+                    }
+                  />
+                </div>
+
+                <div className="project-slideshow-bar">
+                  <p className="project-slideshow-label">
+                    {active.label || 'Screenshot'}
+                    {evidenceShots.length > 1 && (
+                      <span>
+                        {' '}
+                        · {slide + 1}/{evidenceShots.length}
+                      </span>
+                    )}
+                  </p>
+
+                  {evidenceShots.length > 1 && (
+                    <div className="project-slideshow-controls">
+                      <button
+                        type="button"
+                        className="project-slideshow-nav"
+                        onClick={prevSlide}
+                        aria-label="Previous screenshot"
+                      >
+                        ‹
+                      </button>
+                      <div className="project-slideshow-dots" role="tablist">
+                        {evidenceShots.map((shot, index) => (
+                          <button
+                            key={shot.src}
+                            type="button"
+                            role="tab"
+                            aria-selected={index === slide}
+                            aria-label={shot.label || `Screenshot ${index + 1}`}
+                            className={`project-slideshow-dot${index === slide ? ' is-active' : ''}`}
+                            onClick={() => setSlide(index)}
+                          />
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        className="project-slideshow-nav"
+                        onClick={nextSlide}
+                        aria-label="Next screenshot"
+                      >
+                        ›
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      className="project-slideshow-nav"
-                      onClick={nextSlide}
-                      aria-label="Next screenshot"
-                    >
-                      ›
-                    </button>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {tags.length > 0 && (
-            <ul className="project-detail-tags">
-              {tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          )}
+            {videoHref && (
+              <p className="project-detail-copy">
+                <a
+                  className="project-detail-inline-link"
+                  href={videoHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Watch demo video →
+                </a>
+              </p>
+            )}
 
-          {why && (
-            <section className="project-detail-section">
-              <h3>Why I built it</h3>
-              <p>{why}</p>
-            </section>
-          )}
+            {hasEvidenceLinks && (
+              <ul className="project-detail-evidence-links">
+                {liveHref && (
+                  <li>
+                    <a href={liveHref} target="_blank" rel="noreferrer">
+                      Live site / try it →
+                    </a>
+                  </li>
+                )}
+                {caseHref && (
+                  <li>
+                    <a href={caseHref} target="_blank" rel="noreferrer">
+                      {caseStudyLabel(caseHref)}
+                    </a>
+                  </li>
+                )}
+                {videoHref && (
+                  <li>
+                    <a href={videoHref} target="_blank" rel="noreferrer">
+                      Demo video →
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
 
-          {built && (
-            <section className="project-detail-section">
-              <h3>What I built</h3>
-              <p>{built}</p>
-            </section>
-          )}
+            {project.evidenceNote && (
+              <p className="project-detail-note">{project.evidenceNote}</p>
+            )}
 
-          {outcome && (
-            <section className="project-detail-section">
-              <h3>Outcome</h3>
-              <p>{outcome}</p>
-            </section>
-          )}
+            {!active && !hasEvidenceLinks && !project.evidenceNote && (
+              <p className="project-detail-note">
+                Evidence links and media for this project are still being added.
+              </p>
+            )}
+          </section>
         </div>
 
         <footer className="project-detail-footer">
-          {safeUrl(project.liveLink) && (
+          {liveHref && (
             <a
               className="project-detail-live"
-              href={safeUrl(project.liveLink)}
+              href={liveHref}
               target="_blank"
               rel="noreferrer"
             >
               Live site →
             </a>
           )}
-          {safeUrl(project.caseStudyLink) && (
+          {caseHref && (
             <a
               className="project-detail-map"
-              href={safeUrl(project.caseStudyLink)}
+              href={caseHref}
               target="_blank"
               rel="noreferrer"
             >
-              {caseStudyLabel(project.caseStudyLink)}
+              {caseStudyLabel(caseHref)}
             </a>
           )}
           {onViewOnMap && (

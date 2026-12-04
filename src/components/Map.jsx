@@ -1008,7 +1008,7 @@ function Map() {
             <h2 className="mission-log-title">Selected work</h2>
             <p className="mission-log-intro">
               {hasProjects
-                ? `${listProjects.length} projects I owned end to end — read more, or open any pin on the map.`
+                ? `${listProjects.length} projects for job submissions. Each opens as Overview, My role, and Evidence.`
                 : 'Projects will show up here once you add them to the map.'}
             </p>
           </header>
@@ -1029,11 +1029,14 @@ function Map() {
               const isSelected = selectedLogId === project.id
               const typeColor = getProjectTypeColor(project)
               const canReadMore = Boolean(
-                project.motivation ||
+                project.elevatorPitch ||
+                  project.roleEvidence ||
+                  project.motivation ||
                   project.built ||
                   project.outcome ||
                   project.description ||
-                  project.screenshots?.length,
+                  project.screenshots?.length ||
+                  project.metrics?.length,
               )
 
               return (
