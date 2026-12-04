@@ -130,23 +130,23 @@ npm run preview
 
 ## Deploy (GitHub Pages)
 
-Live site: **https://connor-ng.github.io/**
+Live site: **https://gitraccd.github.io/my-folio/**
 
-Repo: [`connor-ng/connor-ng.github.io`](https://github.com/connor-ng/connor-ng.github.io)
+Repo: [`gitraccd/my-folio`](https://github.com/gitraccd/my-folio)
 
-Every push to `main` builds and publishes via `.github/workflows/deploy-pages.yml`.
+Every push to `main` builds and publishes via `.github/workflows/deploy-pages.yml` with `VITE_BASE=/my-folio/`.
 
 SPA routes (`/about`, `/contact`) work via `dist/404.html` (copied from `index.html` on build).
 
-Local / Cursor preview and production both use base `/`.
+Local / Cursor preview uses base `/`. Production Pages uses `/my-folio/`.
 
 ### Custom domain later
 
-Buy a domain (e.g. `connorng.io`), then in the repo: **Settings → Pages → Custom domain**.
+Buy a domain (e.g. `connorng.io`), then in the repo: **Settings → Pages → Custom domain**. You can also point `connor-ng.github.io` at this project later if you want that URL again.
 
 ### Other hosts (optional)
 
-Netlify / Vercel / Cloudflare Pages still work with `npm run build` → publish `dist` if you want them again. GitHub Pages is the primary host now.
+Netlify / Vercel / Cloudflare Pages still work with `npm run build` → publish `dist` (use `VITE_BASE=/` on those hosts). GitHub Pages is the primary host now.
 ## Tips
 
 - **PM / business framing:** Lead with problem → your role → outcome. Tags can be domains or skills, not just tech stack.
